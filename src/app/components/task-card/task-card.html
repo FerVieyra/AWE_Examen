@@ -1,0 +1,14 @@
+<div class="card" 
+  [ngClass]="{
+    'completed': task().completed,
+    'high-priority': task().priority === 'High',
+    'medium-priority': task().priority === 'Medium',
+    'low-priority': task().priority === 'Low'
+  }"
+  (click)="onToggle()"
+>
+  <div class="card-content">
+    <h3 class="task-title">{{ task().title }}</h3>
+    <span class="badge">{{ task().priority }}</span>
+  </div>
+</div>

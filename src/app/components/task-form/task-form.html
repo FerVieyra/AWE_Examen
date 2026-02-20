@@ -1,0 +1,32 @@
+<form [formGroup]="taskForm" (ngSubmit)="onSubmit()" class="task-form">
+  
+  <div class="form-group">
+    <label for="title">Título de la tarea:</label>
+    <input id="title" type="text" formControlName="title">
+    
+    @if (taskForm.get('title')?.invalid && taskForm.get('title')?.touched) {
+      <p class="error-message" style="color: red; margin-top: 5px; font-size: 0.9em;">
+        El título de la tarea es obligatorio.
+      </p>
+    }
+  </div>
+
+  <div class="form-group">
+    <label for="priority">Prioridad:</label>
+    <select id="priority" formControlName="priority">
+      <option value="Low">Low</option>
+      <option value="Medium">Medium</option>
+      <option value="High">High</option>
+    </select>
+  </div>
+
+  <div class="form-group checkbox-group">
+    <label>
+      <input type="checkbox" formControlName="completed"> 
+      ¿Ya está completada?
+    </label>
+  </div>
+
+  <button type="submit" [disabled]="taskForm.invalid">Agregar Tarea</button>
+
+</form>

@@ -1,0 +1,19 @@
+<div class="controls-container">
+  <button 
+    (click)="setFilter('all')" 
+    [class.active]="activeFilter === 'all'">
+    Show All
+  </button>
+
+  <button 
+    (click)="setFilter('completed')" 
+    [class.active]="activeFilter === 'completed'">
+    Show Completed
+  </button>
+
+  <button 
+    (click)="setFilter('pending')" 
+    [class.active]="activeFilter === 'pending'">
+    Show Pending
+  </button>
+</div>
